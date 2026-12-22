@@ -50,12 +50,17 @@ keeps the stash, so the phone you sent it from can be off long before the laptop
 
 ## ✨ Features
 
-- **Text, links, photos and files**, mixed in one stash. Up to 2 GB per file by default, and you can raise it.
+- **Text, links, photos and files**, mixed in one stash. Up to 50 GB per file by default, and you can change it.
 - **Uploads that resume.** If the connection drops, the upload carries on from where it stopped.
+- **Made for big files.** Files travel in pieces that adapt to your connection, so they also get through proxies
+  and tunnels that limit the size of a request. On a phone, it checks that you're on Wi-Fi first.
+- **Save on server.** Copy a stashed file into a folder of your server, such as your media folder.
 - **Public links** for anyone without the app: download-only, and you can revoke them at any time.
 - **Installs like an app** from Chrome or Firefox on Android, and from Chrome or Edge on a computer.
 - **In Android's Share menu** when installed from Chrome.
 - **Light and dark**, following your device.
+- **English, Spanish and Catalan.** It starts in your device's language, and you can change it in Settings.
+  Public links follow the language of whoever opens them.
 
 ### Every stash has a lifetime
 
@@ -83,6 +88,28 @@ Expired stashes and their files are deleted from the server automatically.
     <td align="center">Dark mode</td>
   </tr>
 </table>
+
+### Save on server
+
+Upload a film from anywhere, then put it where it belongs without touching a file manager.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/save-folder.png" alt="Save on server: the folders inside Films, a checkbox to delete the stash once it's saved, and a Save here button" width="250"></td>
+    <td align="center"><img src="assets/save-done.png" alt="A stash with a film marked as Saved on server, in the folder Films" width="250"></td>
+  </tr>
+  <tr>
+    <td align="center">Walk to a folder and save it there</td>
+    <td align="center">Marked once the copy is checked</td>
+  </tr>
+</table>
+
+- **It copies, then checks.** The copy is read back from the disk and compared with the original before it counts as saved.
+- **The stash is deleted only if you ask**, and only after that check.
+- **It only adds files.** Nothing already in the folder is changed or replaced: a second `Film.mkv` becomes `Film (2).mkv`.
+- **It survives a restart.** An interrupted copy starts again by itself.
+
+It's off until you [choose a folder](#turn-on-save-on-server).
 
 ## 🚀 Quick start
 
@@ -130,6 +157,21 @@ docker compose logs localstash
 > or a tunnel, and set `PUBLIC_URL` to that address. Just trying it out on the same machine? Remove the
 > `PUBLIC_URL` line and open `http://localhost:8080`.
 
+### Turn on Save on server
+
+Mount an existing folder and point `SAVE_DIR` at it:
+
+```yaml
+    environment:
+      SAVE_DIR: /server
+    volumes:
+      - ./data:/data
+      - /path/to/your/media:/server
+```
+
+The app can go into its subfolders, never above it. Mount the narrowest folder that's useful, and make sure the
+`user` above can write there. While a file is in both places it takes its size twice, until its stash is deleted.
+
 ## ⚙️ Settings
 
 All of them are optional environment variables, but set `PUBLIC_URL` on any real server.
@@ -137,9 +179,10 @@ All of them are optional environment variables, but set `PUBLIC_URL` on any real
 | Variable | Default | What it does |
 |---|---|---|
 | `PUBLIC_URL` | none | The address you open, such as `https://stash.example.com`. Used for public links and strict HTTPS. |
-| `MAX_FILE_SIZE` | `2GiB` | The largest single file. |
-| `CHUNK_SIZE` | `16MiB` | The size of each upload piece, up to `64MiB`. Keep it under your proxy's request limit. |
-| `MIN_FREE_SPACE` | `1GiB` | Uploads are refused when the disk would drop below this. |
+| `MAX_FILE_SIZE` | `50GiB` | The largest single file. |
+| `SAVE_DIR` | none | The folder that Save on server starts in. Without it, the option isn't shown. |
+| `CHUNK_SIZE` | automatic | The size of each upload piece. Automatic follows your connection, from 2 to 64 MiB. Set a value to fix it. |
+| `MIN_FREE_SPACE` | `1GiB` | Uploads and copies are refused when the disk would drop below this. |
 | `CLIENT_IP_HEADER` | none | The header with the visitor's real IP, such as `CF-Connecting-IP` behind Cloudflare. |
 | `TRUSTED_PROXIES` | `auto` | Who may set that header: `auto` (the container's own Docker network), `none`, or a list of IPs. |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. |
@@ -178,7 +221,7 @@ docker exec localstash /localstash reset-password
 
 <br>
 
-This repository holds the ready-to-run program, not its source code. Version `v2-2026.12.22.1`.
+This repository holds the ready-to-run program, not its source code. Version `v2-2026.12.22.3`.
 
 | File | What it is |
 |---|---|
@@ -190,8 +233,8 @@ This repository holds the ready-to-run program, not its source code. Version `v2
 SHA-256 checksums:
 
 ```
-01a3ae7ccb54b9ea952e2896e23aebd19cce0093d4fe67afec170938b528f66c  localstash-linux-amd64
-086e5c397c1a8d1209a6a36704917ef5842a9aae7f68a0e67991b017d9450ebc  localstash-linux-arm64
+77d23c263a34b585946a30da4efa899075bf54a166ef945e6805a500d99dfca3  localstash-linux-amd64
+0e9b08d45e2b8c2b88710f35522930321364803c373ed1268c9125b1f16c14ce  localstash-linux-arm64
 ```
 
 </details>
