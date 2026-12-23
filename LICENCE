@@ -1,5 +1,5 @@
-LocalStash's own licence comes first. The licences of the open-source parts
-inside it follow below.
+LocalStash's own licence comes first. The credit and licence for the interface
+design come next, then the licences of the open-source parts inside it.
 
 MIT License
 
@@ -22,6 +22,33 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+##############################################################################
+INTERFACE DESIGN
+##############################################################################
+
+LocalStash's interface design is adapted from:
+
+  Title:    Simple Login - Mobile Auth UI Kit
+  Author:   Saad Shaikh
+  Source:   https://www.figma.com/community/file/1300432160609727073/simple-login-mobile-auth-ui-kit
+  Also at:  https://dribbble.com/shots/24774872-Simple-Login-Mobile-Auth-App-UI-Design
+  Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+            https://creativecommons.org/licenses/by/4.0/
+
+Changes were made. The coral header with contour lines, the wave below it, the
+underlined headings, the line-style inputs and the full-width buttons follow the
+kit. The colours were adjusted, the contour lines were redrawn, and the other
+screens, the app icon and the dark theme were made for LocalStash. The font and
+the interface icons are credited further down.
+
+The parts that come from the kit stay under CC BY 4.0. The MIT License above
+does not replace it. If you share them, keep this credit. CC BY 4.0 offers the
+material as-is, without warranties, and limits the author's liability (section 5
+of its legal code).
+
+Saad Shaikh is not involved in LocalStash and does not endorse it.
 
 
 ##############################################################################

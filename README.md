@@ -20,7 +20,8 @@
   <a href="#-quick-start">Quick start</a> ·
   <a href="#%EF%B8%8F-settings">Settings</a> ·
   <a href="#-security">Security</a> ·
-  <a href="#-day-to-day">Day to day</a>
+  <a href="#-day-to-day">Day to day</a> ·
+  <a href="#-design-credit">Design credit</a>
 </p>
 
 ---
@@ -214,6 +215,14 @@ docker exec localstash /localstash reset-password
 
 **Is it running?** `/api/health` answers with `"ok":true` and the version.
 
+## 🎨 Design credit
+
+The interface design is adapted from [Simple Login - Mobile Auth UI Kit](https://www.figma.com/community/file/1300432160609727073/simple-login-mobile-auth-ui-kit)
+by **Saad Shaikh** ([see it on Dribbble](https://dribbble.com/shots/24774872-Simple-Login-Mobile-Auth-App-UI-Design)),
+used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes were made: the colours were
+adjusted, the contour lines were redrawn, and more screens and a dark theme were added. Saad Shaikh is not
+involved in LocalStash and does not endorse it.
+
 ---
 
 <details>
@@ -228,7 +237,7 @@ This repository holds the ready-to-run program, not its source code. Version `v2
 | `Dockerfile` | Packs the right program into a minimal image. |
 | `localstash-linux-amd64` | The program for Intel and AMD machines. |
 | `localstash-linux-arm64` | The program for ARM machines, such as a Raspberry Pi (64-bit). |
-| `LICENCE` | LocalStash's own licence (MIT), then those of the open-source parts inside. |
+| `LICENCE` | LocalStash's own licence (MIT), the design credit (CC BY 4.0), then the licences of the open-source parts inside. |
 
 SHA-256 checksums:
 
@@ -239,4 +248,4 @@ SHA-256 checksums:
 
 </details>
 
-<p align="center"><sub>Released under the <a href="LICENCE">MIT licence</a>. The open-source parts inside keep their own, listed in the same file.<br>The screenshots show demo content.</sub></p>
+<p align="center"><sub>Released under the <a href="LICENCE">MIT licence</a>. The original design and the open-source parts inside keep their own, listed in the same file.<br>The screenshots show demo content.</sub></p>
